@@ -207,3 +207,9 @@ variable "custom_user_data_template" {
     error_message = "File `${path.cwd}/templates/${var.custom_user_data_template}` or `${path.module}/templates/${var.custom_user_data_template} not found or not readable"
   }
 }
+
+variable "controller_led_token" {
+  type        = string
+  description = "Controller-generated activation token for worker registration. Used for controller-led worker authentication flow."
+  default     = null
+}

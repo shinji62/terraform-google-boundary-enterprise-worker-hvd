@@ -44,6 +44,7 @@ locals {
     key_ring_region      = var.key_ring_location != null || data.google_client_config.default.region != null ? var.key_ring_location != null ? var.key_ring_location : data.google_client_config.default.region : var.region
     worker_key_ring_name = var.key_ring_name != null ? var.key_ring_name : ""
     worker_crypto_name   = var.key_name != null ? var.key_name : ""
+    controller_led_token = var.controller_led_token != null ? var.controller_led_token : ""
   }
 }
 

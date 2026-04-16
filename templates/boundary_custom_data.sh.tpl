@@ -18,6 +18,10 @@ VERSION=$BOUNDARY_VERSION
 REQUIRED_PACKAGES="jq unzip"
 ADDITIONAL_PACKAGES="${additional_package_names}"
 
+%{ if controller_led_token != "" ~}
+BOUNDARY_CONTROLLER_GENERATED_TOKEN = "${controller_led_token}"
+%{ endif ~}
+
 function log {
   local level="$1"
   local message="$2"
@@ -233,6 +237,9 @@ function generate_boundary_config {
 %{ else ~}
   # Auth storage backend is always required unless it's KMS auth
   auth_storage_path = "$BOUNDARY_DIR_DATA"
+  %{ if controller_led_token != "" ~}
+  controller_generated_activation_token = "env://BOUNDARY_CONTROLLER_GENERATED_TOKEN"
+  %{ endif ~}
 %{ endif ~}
 
 %{ if enable_session_recording ~}
