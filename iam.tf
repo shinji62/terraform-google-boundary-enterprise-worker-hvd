@@ -24,10 +24,6 @@ resource "google_service_account" "boundary" {
   description  = "Service Account allowing Boundary instance(s) to interact GCP resources and services."
 }
 
-resource "google_service_account_key" "boundary" {
-  service_account_id = google_service_account.boundary.name
-}
-
 #-----------------------------------------------------------------------------------
 # KMS Manager
 #-----------------------------------------------------------------------------------
@@ -47,4 +43,3 @@ resource "google_kms_crypto_key_iam_member" "worker_viewer" {
   role          = "roles/cloudkms.viewer"
   member        = "serviceAccount:${google_service_account.boundary.email}"
 }
-
